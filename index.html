@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ederlan · Atividades acadêmicas entregues com rigor e no prazo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-deep: #EDE6D8;
+  --paper: #FAF7F1;
+  --ink: #1F1B16;
+  --ink-soft: #3D342B;
+  --ink-muted: #6B5D4F;
+  --claude: #CC785C;
+  --claude-deep: #B5573D;
+  --claude-soft: #E9A48A;
+  --claude-tint: rgba(204, 120, 92, 0.08);
+  --line: #D9CFBE;
+  --line-strong: #B8AC96;
+  --green: #4A7C59;
+  --gold: #D4A017;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Geist', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.serif { font-family: 'Fraunces', serif; }
+.mono { font-family: 'Geist Mono', monospace; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+
+/* ==========================================
+   ANNOUNCEMENT BAR
+   ========================================== */
+.announce {
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 400;
+  position: relative;
+  z-index: 3;
+}
+.announce strong { color: var(--claude-soft); font-weight: 500; }
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+nav {
+  padding: 22px 0;
+  position: sticky;
+  top: 0;
+  background: rgba(245, 240, 232, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.scrolled { border-bottom-color: var(--line); }
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.logo-mark {
+  width: 30px; height: 30px;
+  background: var(--claude);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.logo-mark::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--claude); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+.btn:hover { background: var(--claude); transform: translateY(-1px); }
+.btn.large { padding: 16px 32px; font-size: 15px; }
+.btn.xl { padding: 20px 40px; font-size: 16px; font-weight: 600; }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn.ghost:hover { background: var(--paper); border-color: var(--ink); }
+.btn.claude { background: var(--claude); }
+.btn.claude:hover { background: var(--claude-deep); }
+.btn.whatsapp { background: #25D366; }
+.btn.whatsapp:hover { background: #1DA851; transform: translateY(-1px); }
+
+/* ==========================================
+   HERO
+   ========================================== */
+.hero {
+  padding: 80px 0 100px;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--claude-deep);
+  background: var(--claude-tint);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(204, 120, 92, 0.25);
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.1s forwards;
+}
+.hero-badge span { color: var(--claude); font-weight: 600; }
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(44px, 6.5vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.2s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--claude); font-weight: 300; }
+
+.hero-sub {
+  font-size: 19px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-bottom: 40px;
+  max-width: 520px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.35s forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.5s forwards;
+}
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.65s forwards;
+}
+.trust-stars { display: flex; gap: 2px; }
+.trust-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+.trust-text { font-size: 13px; color: var(--ink-muted); }
+.trust-text strong { color: var(--ink); font-weight: 600; }
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.6s forwards;
+}
+
+.floating-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 40px -20px rgba(31, 27, 22, 0.15);
+  position: absolute;
+}
+.floating-card.c1 {
+  top: 0;
+  left: 0;
+  width: 280px;
+  animation: float 6s ease-in-out infinite;
+}
+.floating-card.c2 {
+  bottom: 40px;
+  right: 0;
+  width: 260px;
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+  animation: float 6s ease-in-out infinite 2s;
+}
+.floating-card.c3 {
+  top: 120px;
+  right: 60px;
+  width: 200px;
+  background: var(--claude);
+  color: var(--cream);
+  border-color: var(--claude);
+  animation: float 6s ease-in-out infinite 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.fc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.fc-title { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.2; margin-bottom: 8px; }
+.fc-meta { font-size: 12px; opacity: 0.7; }
+.fc-progress {
+  margin-top: 14px;
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.floating-card.c2 .fc-progress { background: rgba(245, 240, 232, 0.15); }
+.fc-progress-bar {
+  height: 100%;
+  background: var(--claude);
+  border-radius: 999px;
+  width: 85%;
+  animation: progress 3s ease-in-out infinite alternate;
+}
+.floating-card.c2 .fc-progress-bar { background: var(--claude-soft); }
+@keyframes progress {
+  from { width: 65%; }
+  to { width: 92%; }
+}
+
+.fc-stat {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.fc-stat-label { font-size: 12px; opacity: 0.85; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ==========================================
+   STATS STRIP
+   ========================================== */
+.stats-strip {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 60px 0;
+  position: relative;
+  z-index: 2;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--claude-soft);
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.stat-num em { font-style: italic; font-weight: 300; }
+.stat-label {
+  font-size: 13px;
+  opacity: 0.7;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================
+   HOW IT WORKS
+   ========================================== */
+.section-head {
+  text-align: center;
+  margin-bottom: 60px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--claude-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--claude);
+}
+
+.section-head h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+.section-head h2 em { font-style: italic; color: var(--claude); font-weight: 300; }
+.section-head p {
+  font-size: 17px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.how-section { padding: 100px 0; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 46px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0,
+    var(--line) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  z-index: 0;
+}
+
+.step {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.step-num {
+  width: 92px; height: 92px;
+  margin: 0 auto 24px;
+  background: var(--cream);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-style: italic;
+  color: var(--claude);
+  font-weight: 400;
+  transition: all 0.3s;
+  position: relative;
+}
+.step:hover .step-num {
+  background: var(--claude);
+  color: var(--cream);
+  border-color: var(--claude);
+  transform: scale(1.05);
+}
+.step h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.step p {
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SERVICES / BENEFITS
+   ========================================== */
+.benefits-section {
+  padding: 100px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.benefit {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.benefit:hover {
+  transform: translateY(-4px);
+  border-color: var(--claude-soft);
+  box-shadow: 0 20px 40px -20px rgba(204, 120, 92, 0.2);
+}
+
+.benefit.b1 { grid-column: span 6; }
+.benefit.b2 { grid-column: span 6; background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.benefit.b3 { grid-column: span 4; }
+.benefit.b4 { grid-column: span 4; background: var(--claude); color: var(--cream); border-color: var(--claude); }
+.benefit.b5 { grid-column: span 4; }
+
+.benefit-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: var(--claude-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--claude);
+}
+.benefit.b2 .benefit-icon { background: rgba(233, 164, 138, 0.18); color: var(--claude-soft); }
+.benefit.b4 .benefit-icon { background: rgba(245, 240, 232, 0.18); color: var(--cream); }
+.benefit-icon svg { width: 26px; height: 26px; }
+
+.benefit h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.benefit.b1 h3, .benefit.b2 h3 { font-size: 30px; }
+.benefit h3 em { font-style: italic; font-weight: 300; color: var(--claude); }
+.benefit.b2 h3 em { color: var(--claude-soft); }
+.benefit.b4 h3 em { color: var(--cream); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.benefit p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* ==========================================
+   TESTIMONIALS
+   ========================================== */
+.testimonials-section { padding: 100px 0; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testimonial {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px;
+  position: relative;
+  transition: all 0.3s;
+}
+.testimonial:hover { transform: translateY(-4px); border-color: var(--claude-soft); }
+
+.testimonial-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 18px;
+}
+.testimonial-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+
+.testimonial-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 24px;
+  letter-spacing: -0.005em;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--claude);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.avatar.a2 { background: var(--ink); }
+.avatar.a3 { background: var(--claude-deep); }
+.testimonial-name {
+  font-family: 'Geist', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.testimonial-role {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-family: 'Geist Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================
+   PRICING
+   ========================================== */
+.pricing-section {
+  padding: 100px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.price-card {
+  background: var(--cream);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.price-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--claude);
+  box-shadow: 0 20px 40px -20px rgba(204, 120, 92, 0.2);
+}
+.price-card.featured {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+  transform: scale(1.03);
+  box-shadow: 0 25px 50px -25px rgba(31, 27, 22, 0.4);
+}
+.price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+
+.pkg-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--claude);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.pkg-name {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.pkg-tag {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 28px;
+}
+.price-card.featured .pkg-tag { color: var(--claude-soft); }
+
+.pkg-price {
+  font-family: 'Fraunces', serif;
+  font-size: 64px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 400;
+}
+.pkg-price .currency {
+  font-size: 22px;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.price-card.featured .pkg-price .currency { color: var(--claude-soft); }
+.pkg-period {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.price-card.featured .pkg-period { color: var(--claude-soft); }
+.pkg-brl {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0.03em;
+}
+.price-card.featured .pkg-brl {
+  color: var(--claude-soft);
+  border-color: rgba(245, 240, 232, 0.12);
+}
+
+.pkg-includes {
+  list-style: none;
+  margin-bottom: 32px;
+  flex: 1;
+}
+.pkg-includes li {
+  font-size: 14px;
+  padding: 9px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.pkg-includes li::before {
+  content: '';
+  width: 16px; height: 16px;
+  background: var(--claude-tint);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+  position: relative;
+}
+.pkg-includes li::after {
+  content: '✓';
+  position: absolute;
+  color: var(--claude);
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 3px;
+  margin-top: 4px;
+}
+.price-card.featured .pkg-includes li::before { background: rgba(233, 164, 138, 0.2); }
+.price-card.featured .pkg-includes li::after { color: var(--claude-soft); }
+
+.pkg-cta { width: 100%; justify-content: center; }
+.price-card.featured .pkg-cta { background: var(--claude); color: var(--cream); }
+.price-card.featured .pkg-cta:hover { background: var(--claude-deep); }
+
+.price-note {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================
+   PAYMENT METHODS
+   ========================================== */
+.payment-section { padding: 100px 0; }
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pay-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px;
+  transition: all 0.3s;
+}
+.pay-card:hover { border-color: var(--claude-soft); }
+
+.pay-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.pay-badge {
+  width: 48px; height: 48px;
+  background: var(--claude);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.pay-badge.dark { background: var(--ink); }
+
+.pay-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-bottom: 2px;
+}
+.pay-card .pay-type {
+  font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pix-key-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.pix-key-row:hover { border-color: var(--claude); }
+.pix-key-info { flex: 1; min-width: 0; }
+.pix-bank {
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: 'Geist Mono', monospace;
+  margin-bottom: 3px;
+}
+.pix-value {
+  font-family: 'Geist Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.copy-btn {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Geist', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+.copy-btn:hover { background: var(--claude); }
+.copy-btn.copied { background: var(--green); }
+
+.pay-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+.stripe-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.2s;
+}
+.stripe-row:hover { border-color: var(--claude); background: var(--cream-deep); }
+.stripe-row .lbl { font-size: 13px; }
+.stripe-row strong {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin-left: 6px;
+}
+.stripe-row .arrow { color: var(--claude); font-weight: 600; }
+
+/* ==========================================
+   FAQ
+   ========================================== */
+.faq-section {
+  padding: 100px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+.faq-question:hover { color: var(--claude); }
+.faq-icon {
+  width: 32px; height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-left: 20px;
+  transition: all 0.3s;
+  color: var(--ink);
+  font-family: 'Fraunces', serif;
+}
+.faq-item.open .faq-icon {
+  background: var(--claude);
+  color: var(--cream);
+  border-color: var(--claude);
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  font-size: 16px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding: 0 60px 24px 0;
+}
+
+/* ==========================================
+   FINAL CTA
+   ========================================== */
+.final-cta {
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(204, 120, 92, 0.14) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.urgency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--claude);
+  color: var(--cream);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  position: relative;
+}
+.urgency-badge::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--cream);
+  border-radius: 50%;
+  animation: pulse 1.5s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.final-cta h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(42px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  font-weight: 400;
+  position: relative;
+}
+.final-cta h2 em { font-style: italic; color: var(--claude); font-weight: 300; }
+
+.final-cta p {
+  font-size: 18px;
+  color: var(--ink-muted);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.final-cta-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 50px 0 30px;
+  position: relative;
+  z-index: 2;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.foot-brand p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  max-width: 320px;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+.foot-col h4 {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.foot-col a {
+  display: block;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+.foot-col a:hover { color: var(--claude); }
+.foot-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-family: 'Geist Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================
+   FLOATING WHATSAPP
+   ========================================== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 60px; height: 60px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  z-index: 100;
+  text-decoration: none;
+  transition: all 0.3s;
+  animation: bounce-in 1s ease 1.5s backwards;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+.whatsapp-float svg { width: 30px; height: 30px; }
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  opacity: 0;
+  animation: ripple 2s ease infinite;
+}
+@keyframes bounce-in {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  70% { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ==========================================
+   TOAST
+   ========================================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 960px) {
+  .wrap { padding: 0 24px; }
+  .nav-inner { padding: 0 24px; }
+  .nav-links a:not(.btn) { display: none; }
+  .hero-grid { grid-template-columns: 1fr; gap: 80px; }
+  .hero-visual { height: 400px; }
+  .floating-card.c1 { left: 0; top: 0; }
+  .floating-card.c2 { right: 0; bottom: 20px; }
+  .floating-card.c3 { top: 140px; right: 50%; transform: translateX(50%); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 40px; }
+  .steps-grid::before { display: none; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .benefit.b1, .benefit.b2, .benefit.b3, .benefit.b4, .benefit.b5 { grid-column: span 1; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .price-grid { grid-template-columns: 1fr; }
+  .price-card.featured { transform: none; }
+  .pay-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .whatsapp-float { width: 54px; height: 54px; bottom: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div class="announce">
+  ✦ <strong>Promoção de abril:</strong> primeira atividade com 15% de desconto — vagas limitadas
+</div>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo"><span class="logo-mark"></span>Ederlan</a>
+    <div class="nav-links">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#precos">Preços</a>
+      <a href="#precos" class="btn claude">Contratar agora</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">✦ <span>+500 atividades entregues</span> · nota média 9.2</div>
+        <h1 class="serif">Sua atividade <em>pronta</em> — no prazo e bem escrita.</h1>
+        <p class="hero-sub">Documentos, assessments e redações acadêmicas feitas por quem entende do ofício. Entrega rápida, sigilo total e revisão inclusa.</p>
+        <div class="hero-cta">
+          <a href="#precos" class="btn xl claude">Ver pacotes →</a>
+          <a href="https://wa.me/5511000000000" target="_blank" rel="noopener" class="btn xl ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.56 4.16 1.6 5.97L0 24l6.27-1.65a11.94 11.94 0 0 0 5.79 1.47h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.2-1.24-6.2-3.5-8.39zM12.07 21.8h-.01c-1.85 0-3.66-.5-5.24-1.44l-.37-.22-3.88 1.02 1.03-3.79-.24-.4a9.87 9.87 0 0 1-1.52-5.25c0-5.48 4.47-9.95 9.95-9.95 2.66 0 5.17 1.03 7.06 2.92a9.92 9.92 0 0 1 2.92 7.05c0 5.48-4.47 9.96-9.94 9.96zm5.46-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.34z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          </div>
+          <div class="trust-text"><strong>4.9/5</strong> · +300 clientes atendidos</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-card c1">
+          <div class="fc-header"><span>ATIVIDADE #247</span><span>EM ANDAMENTO</span></div>
+          <div class="fc-title serif">Assessment BSB — Em finalização</div>
+          <div class="fc-meta">3.000 palavras · entrega em 2 dias</div>
+          <div class="fc-progress"><div class="fc-progress-bar"></div></div>
+        </div>
+        <div class="floating-card c2">
+          <div class="fc-header"><span>PAGAMENTO</span><span style="color: #9FD89F;">✓ CONFIRMADO</span></div>
+          <div class="fc-stat">US$ 79</div>
+          <div class="fc-stat-label">via Stripe · pacote Avançado</div>
+        </div>
+        <div class="floating-card c3">
+          <div class="fc-stat">9.2</div>
+          <div class="fc-stat-label">nota média entregue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats strip -->
+<section class="stats-strip">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num serif">500<em>+</em></div>
+        <div class="stat-label">Atividades entregues</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num serif">98<em>%</em></div>
+        <div class="stat-label">Entregues no prazo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num serif">9.2</div>
+        <div class="stat-label">Nota média</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num serif">48h</div>
+        <div class="stat-label">Primeiro rascunho</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how-section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Como funciona</div>
+      <h2 class="serif">Três passos, <em>zero complicação.</em></h2>
+      <p>Do orçamento à entrega final, um processo pensado pra ser simples e rápido.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num serif">1</div>
+        <h3 class="serif">Escolha o pacote</h3>
+        <p>Selecione o plano que combina com a sua demanda — simples, avançado ou mensal.</p>
+      </div>
+      <div class="step">
+        <div class="step-num serif">2</div>
+        <h3 class="serif">Pague com PIX ou cartão</h3>
+        <p>Pagamento em reais (PIX) ou dólar (Stripe). Seguro, rápido, confirmação imediata.</p>
+      </div>
+      <div class="step">
+        <div class="step-num serif">3</div>
+        <h3 class="serif">Receba no prazo</h3>
+        <p>Trabalho entregue no formato combinado, com revisão inclusa e sigilo absoluto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits / Services -->
+<section class="benefits-section" id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Por que escolher</div>
+      <h2 class="serif">Atividades <em>bem escritas</em>, sem dor de cabeça.</h2>
+      <p>Cinco razões pra você confiar o seu material a quem leva a escrita a sério.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit b1">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        </div>
+        <h3 class="serif">Redação acadêmica <em>de verdade.</em></h3>
+        <p>Papers, ensaios, resenhas, relatórios e trabalhos técnicos — formatados conforme ABNT, APA ou padrão da sua instituição.</p>
+      </div>
+
+      <div class="benefit b2">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 class="serif">Assessments <em>completos.</em></h3>
+        <p>Experiência com unidades BSB e frameworks internacionais. Respostas fundamentadas, casos práticos e referências.</p>
+      </div>
+
+      <div class="benefit b3">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="serif">Entrega no prazo</h3>
+        <p>98% das atividades entregues antes do deadline combinado.</p>
+      </div>
+
+      <div class="benefit b4">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 class="serif">Sigilo absoluto</h3>
+        <p>Seu material é só seu. Nada compartilhado, publicado ou reaproveitado.</p>
+      </div>
+
+      <div class="benefit b5">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <h3 class="serif">Revisões inclusas</h3>
+        <p>Todo pacote vem com ajustes pra refinar o que precisar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Depoimentos</div>
+      <h2 class="serif">Quem contratou <em>voltou a contratar.</em></h2>
+      <p>O melhor indicador do meu trabalho são os clientes que continuam confiando em mim.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+        </div>
+        <p class="testimonial-quote">"Entregou antes do prazo e ainda me ajudou a entender a estrutura do assessment. Tirei nota máxima. Já contratei três vezes."</p>
+        <div class="testimonial-author">
+          <div class="avatar">M</div>
+          <div>
+            <div class="testimonial-name">Mariana S.</div>
+            <div class="testimonial-role">Pós-graduação · Austrália</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+        </div>
+        <p class="testimonial-quote">"Profissionalismo do começo ao fim. Comunicação clara, prazos respeitados e qualidade acima da média. Recomendo de olhos fechados."</p>
+        <div class="testimonial-author">
+          <div class="avatar a2">R</div>
+          <div>
+            <div class="testimonial-name">Rafael L.</div>
+            <div class="testimonial-role">MBA · Brasil</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+          <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7.5 19,7.5 13.5,12 15.5,18.5 10,14.5 4.5,18.5 6.5,12 1,7.5 7.5,7.5"/></svg>
+        </div>
+        <p class="testimonial-quote">"Plano mensal salva a vida. Consigo focar nas aulas sabendo que as atividades estão sendo cuidadas por alguém de confiança."</p>
+        <div class="testimonial-author">
+          <div class="avatar a3">C</div>
+          <div>
+            <div class="testimonial-name">Carla M.</div>
+            <div class="testimonial-role">Graduação · Portugal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing-section" id="precos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Preços</div>
+      <h2 class="serif">Escolha o <em>seu</em> pacote.</h2>
+      <p>Pague por atividade ou contrate o plano mensal e economize. Sem taxas escondidas.</p>
+    </div>
+
+    <div class="price-grid">
+      <!-- Padrão -->
+      <div class="price-card">
+        <div class="pkg-name serif">Padrão</div>
+        <div class="pkg-tag">Atividades simples</div>
+        <div class="pkg-price"><span class="currency">US$</span>49</div>
+        <div class="pkg-period">por atividade</div>
+        <div class="pkg-brl">≈ R$ 255,00</div>
+        <ul class="pkg-includes">
+          <li>Até 1.500 palavras</li>
+          <li>Entrega em 5-7 dias</li>
+          <li>1 revisão inclusa</li>
+          <li>Formatação padrão</li>
+          <li>Entrega em .docx e .pdf</li>
+        </ul>
+        <!-- TODO: Cole seu link do Stripe -->
+        <a href="https://buy.stripe.com/SEU_LINK_PADRAO" target="_blank" rel="noopener" class="btn pkg-cta">Contratar Padrão →</a>
+      </div>
+
+      <!-- Avançado — Featured -->
+      <div class="price-card featured">
+        <div class="pkg-badge">Mais escolhido</div>
+        <div class="pkg-name serif">Avançado</div>
+        <div class="pkg-tag">Atividades complexas</div>
+        <div class="pkg-price"><span class="currency">US$</span>79</div>
+        <div class="pkg-period">por atividade</div>
+        <div class="pkg-brl">≈ R$ 410,00</div>
+        <ul class="pkg-includes">
+          <li>Até 3.000 palavras</li>
+          <li>Entrega em 3-5 dias</li>
+          <li>2 revisões inclusas</li>
+          <li>Pesquisa com referências</li>
+          <li>Casos práticos e análises</li>
+          <li>Formatação premium</li>
+        </ul>
+        <!-- TODO: Cole seu link do Stripe -->
+        <a href="https://buy.stripe.com/SEU_LINK_AVANCADO" target="_blank" rel="noopener" class="btn pkg-cta">Contratar Avançado →</a>
+      </div>
+
+      <!-- Mensal -->
+      <div class="price-card">
+        <div class="pkg-name serif">Mensal</div>
+        <div class="pkg-tag">Demanda contínua</div>
+        <div class="pkg-price"><span class="currency">US$</span>249</div>
+        <div class="pkg-period">por mês</div>
+        <div class="pkg-brl">≈ R$ 1.295,00 · economize 25%</div>
+        <ul class="pkg-includes">
+          <li>Até 4 atividades/mês</li>
+          <li>Atendimento prioritário</li>
+          <li>Revisões ilimitadas</li>
+          <li>Canal direto no WhatsApp</li>
+          <li>Primeiro rascunho em 48h</li>
+          <li>Desconto em pacotes extras</li>
+        </ul>
+        <!-- TODO: Cole seu link do Stripe -->
+        <a href="https://buy.stripe.com/SEU_LINK_MENSAL" target="_blank" rel="noopener" class="btn pkg-cta">Assinar Mensal →</a>
+      </div>
+    </div>
+
+    <p class="price-note">💳 Aceito PIX (Nubank e Inter) · Cartão internacional via Stripe · <strong>Cotação: US$ 1 ≈ R$ 5,20</strong></p>
+  </div>
+</section>
+
+<!-- Payment methods -->
+<section class="payment-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pagamento</div>
+      <h2 class="serif">Duas formas, <em>zero fricção.</em></h2>
+    </div>
+
+    <div class="pay-grid">
+      <div class="pay-card">
+        <div class="pay-card-head">
+          <div class="pay-badge">P</div>
+          <div>
+            <h3>PIX</h3>
+            <div class="pay-type">Reais · instantâneo</div>
+          </div>
+        </div>
+
+        <!-- TODO: Substitua pelas suas chaves reais -->
+        <div class="pix-key-row">
+          <div class="pix-key-info">
+            <div class="pix-bank">Nubank · E-mail</div>
+            <div class="pix-value" id="pix-nubank">ederlan@email.com</div>
+          </div>
+          <button class="copy-btn" data-copy="pix-nubank">Copiar</button>
+        </div>
+        <div class="pix-key-row">
+          <div class="pix-key-info">
+            <div class="pix-bank">Banco Inter · CPF</div>
+            <div class="pix-value" id="pix-inter">000.000.000-00</div>
+          </div>
+          <button class="copy-btn" data-copy="pix-inter">Copiar</button>
+        </div>
+
+        <p class="pay-sub">Envie o comprovante pelo WhatsApp e seu serviço começa imediatamente.</p>
+      </div>
+
+      <div class="pay-card">
+        <div class="pay-card-head">
+          <div class="pay-badge dark">$</div>
+          <div>
+            <h3>Cartão internacional</h3>
+            <div class="pay-type">Stripe · USD · seguro</div>
+          </div>
+        </div>
+
+        <!-- TODO: Cole seus links de pagamento do Stripe -->
+        <a href="https://buy.stripe.com/SEU_LINK_PADRAO" target="_blank" rel="noopener" class="stripe-row">
+          <span class="lbl">Padrão <strong>US$ 49</strong></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://buy.stripe.com/SEU_LINK_AVANCADO" target="_blank" rel="noopener" class="stripe-row">
+          <span class="lbl">Avançado <strong>US$ 79</strong></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://buy.stripe.com/SEU_LINK_MENSAL" target="_blank" rel="noopener" class="stripe-row">
+          <span class="lbl">Mensal <strong>US$ 249</strong></span>
+          <span class="arrow">→</span>
+        </a>
+
+        <p class="pay-sub">Aceitamos Visa, Mastercard, Amex e débito. Processo 100% seguro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Dúvidas frequentes</div>
+      <h2 class="serif">Perguntas que <em>sempre aparecem.</em></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">Quanto tempo leva para entregar?<span class="faq-icon">+</span></button>
+        <div class="faq-answer">Depende do pacote: Padrão em 5-7 dias, Avançado em 3-5 dias. Entrega urgente (menos de 48h) tem adicional de 30%. Clientes do plano mensal recebem o primeiro rascunho em 48h.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">É seguro? Meus dados ficam protegidos?<span class="faq-icon">+</span></button>
+        <div class="faq-answer">Sim. Todo material produzido e qualquer informação trocada são tratados com sigilo absoluto. Nada é compartilhado, publicado ou reutilizado em outros trabalhos. O pagamento via Stripe é criptografado ponta a ponta.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">E se eu precisar de ajustes depois da entrega?<span class="faq-icon">+</span></button>
+        <div class="faq-answer">Todo pacote inclui revisões (1 no Padrão, 2 no Avançado, ilimitadas no Mensal). Ajustes dentro do escopo original são gratuitos. Mudanças grandes no tema ou escopo entram em orçamento separado.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Posso pagar em reais mesmo os preços sendo em dólar?<span class="faq-icon">+</span></button>
+        <div class="faq-answer">Sim. Aceito PIX (Nubank ou Inter) convertido pela cotação do dia. Os preços são em dólar porque atendo clientes internacionais, mas clientes no Brasil pagam em BRL sem problema.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Vocês garantem nota alta?<span class="faq-icon">+</span></button>
+        <div class="faq-answer">Garanto qualidade técnica, formatação correta e entrega no prazo. A nota média dos meus clientes é 9.2, mas o resultado final depende de vários fatores. O que eu prometo é entregar o melhor trabalho possível dentro do escopo contratado.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Como é o processo de contratação?<span class="faq-icon">+</span></button>
+        <div class="faq-answer">Simples: escolha o pacote, faça o pagamento (PIX ou cartão), envie os detalhes da atividade pelo WhatsApp ou e-mail, e começo na mesma hora. Você recebe atualizações durante o processo e a entrega final no prazo combinado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="wrap">
+    <div class="urgency-badge">Vagas limitadas · Abril 2026</div>
+    <h2 class="serif">Sua próxima entrega<br>começa <em>agora.</em></h2>
+    <p>Escolha um pacote, pague em segundos e deixa o resto comigo. Ou fala comigo primeiro no WhatsApp se tiver dúvidas.</p>
+    <div class="final-cta-btns">
+      <a href="#precos" class="btn xl claude">Ver pacotes →</a>
+      <a href="https://wa.me/5511000000000" target="_blank" rel="noopener" class="btn xl ghost">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.56 4.16 1.6 5.97L0 24l6.27-1.65a11.94 11.94 0 0 0 5.79 1.47h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.2-1.24-6.2-3.5-8.39z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo"><span class="logo-mark"></span>Ederlan</a>
+        <p>Documentos, assessments e assessoria acadêmica — entregues com rigor, sigilo e pontualidade. Feito em São Paulo, para clientes no Brasil e no exterior.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#precos">Preços</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <!-- TODO: Coloque seu WhatsApp e e-mail -->
+        <a href="https://wa.me/5511000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:contato@email.com">E-mail</a>
+        <a href="#precos">Contratar</a>
+      </div>
+      <div class="foot-col">
+        <h4>Pagamento</h4>
+        <a href="#">PIX Nubank</a>
+        <a href="#">PIX Inter</a>
+        <a href="#">Stripe (cartão)</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 · Ederlan Serviços Acadêmicos</span>
+      <span>Feito ✦ em São Paulo</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp floating -->
+<!-- TODO: Substitua 5511000000000 pelo seu WhatsApp -->
+<a href="https://wa.me/5511000000000?text=Oi,%20vim%20pelo%20site%20e%20queria%20mais%20informações" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.56 4.16 1.6 5.97L0 24l6.27-1.65a11.94 11.94 0 0 0 5.79 1.47h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.2-1.24-6.2-3.5-8.39zM12.07 21.8h-.01c-1.85 0-3.66-.5-5.24-1.44l-.37-.22-3.88 1.02 1.03-3.79-.24-.4a9.87 9.87 0 0 1-1.52-5.25c0-5.48 4.47-9.95 9.95-9.95 2.66 0 5.17 1.03 7.06 2.92a9.92 9.92 0 0 1 2.92 7.05c0 5.48-4.47 9.96-9.94 9.96zm5.46-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.34z"/></svg>
+</a>
+
+<div class="toast" id="toast">Copiado ✓</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (window.scrollY > 20) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Copy PIX
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const targetId = btn.dataset.copy;
+    const text = document.getElementById(targetId).innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copiado ✓';
+      btn.classList.add('copied');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+        toast.classList.remove('show');
+      }, 2200);
+    } catch (err) { console.error('Falha ao copiar:', err); }
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.step, .benefit, .testimonial, .price-card, .pay-card, .faq-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+
+// Animate stat numbers on scroll
+const statNums = document.querySelectorAll('.stat-num');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.style.opacity = '0';
+      entry.target.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        entry.target.style.transition = 'all 0.8s ease';
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, 100);
+    }
+  });
+}, { threshold: 0.3 });
+statNums.forEach(n => statObserver.observe(n));
+</script>
+
+</body>
+</html>
